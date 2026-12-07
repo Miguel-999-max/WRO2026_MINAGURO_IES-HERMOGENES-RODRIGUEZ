@@ -3281,13 +3281,18 @@ Here is a flowchart that will help you understand how our final program works.
 
 * Here is the flowchart for when the robot already knows it is in the obstacle challenge. We distinguish between Mission 3 (clockwise) and Mission 4 (anti-clockwise)
 
-![general_vision](src/Current_programs/Final_version_flowcharts/obstacle.png)
-[⬇ Check and Download .mmd](src/Current_programs/Final_version_flowcharts/obastacle.mmd)
+![general_vision](src/Current_programs/Final_version_flowcharts/2_obstacles_EN.svg)
+[⬇ Check and Download .mmd](src/Current_programs/Final_version_flowcharts/2_obstacles_EN.mmd)
 
 * And here is the flowchart for when the robot already knows it is in the free challenge. We distinguish between Mission 1 (clockwise) and Mission 2 (anti-clockwise)
 
-![general_vision](src/Current_programs/Final_version_flowcharts/free_challenge.png)
-[⬇ Check and Download .mmd](src/Current_programs/Final_version_flowcharts/free_challenge.mmd)
+![general_vision](src/Current_programs/Final_version_flowcharts/3_free_1.svg)
+[⬇ Check and Download .mmd](src/Current_programs/Final_version_flowcharts/3_free_1.mmd)
+
+* We have also drawn up a diagram showing just the car park area, to make it easier to understand.
+
+![general_vision](src/Current_programs/Final_version_flowcharts/4_parking_1_EN.SVG)
+[⬇ Check and Download .mmd](src/Current_programs/Final_version_flowcharts/4_parking_1_EN.MMD)
 
 </details>
 
@@ -3297,8 +3302,8 @@ Here is a flowchart that will help you understand how our final program works.
  
 Here is a FSM that will show you the logic our program follows:
 
-![general_vision](src/Current_programs/Final_version_flowcharts/general_vision.png)
-[⬇ Check and Download .mmd](src/Current_programs/Final_version_flowcharts/general_vision.mmd)
+![general_vision](src/Current_programs/Final_version_flowcharts/1_general_1_EN.SVG)
+[⬇ Check and Download .mmd](src/Current_programs/Final_version_flowcharts/1_general_1_EN.MMD)
 
 </details>
 
