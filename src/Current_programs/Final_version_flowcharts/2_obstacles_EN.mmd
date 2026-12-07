@@ -1,0 +1,32 @@
+flowchart TD
+    S([Just left the parking spot]) --> A["escanear_calle_0()<br/>3 looks with the camera:<br/>pillars in slots a, b, c<br/>→ stop distance and final band"]
+    A --> A2{"M4 and pillar<br/>in 0c?"}
+    A2 -- Yes --> P0["Go straight to the 0c pillar<br/>RED: dodge without phase 2<br/>GREEN: phase 2 to lane 0 heading"]
+    P0 --> P
+    A2 -- No --> B
+
+    B["_buscar_objetivo()"] --> B1{"Pillar centred<br/>ahead?"}
+    B1 -- Yes --> P
+    B1 -- No --> N["navegar_calle_por_rumbo()<br/>• lane heading with the compass<br/>• asymmetric camera sweep (60° / 30°)<br/>• outer wall: bias if we get close<br/>• ISLAND &lt; 15 cm: full turn away from it<br/>• lost corner (not within 10 s after a corner)<br/>• filters: base ≥ 100 px, edge, end of line"]
+    N -- "pillar detected" --> P
+    N -- "final phase: end wall at the<br/>stop distance (M3 165/168, M4 140)" --> FIN
+
+    P["aproximarse_a_pilar()<br/>• absolute pillar heading (compass + camera)<br/>• tracking filtered by the base<br/>• side watch at 15 cm<br/>• last 20 cm very slowly"] --> P1{"Result?"}
+    P1 -- "arrival at 15 cm<br/>(or lost at ≤ 20 cm)" --> E
+    P1 -- "lost / last line" --> F1
+
+    E["esquivar_pilar() at cruising speed<br/>(reverse repositioning if &lt; 12 cm)<br/>Phase 1: 37° turn towards its side<br/>(RED right, GREEN left)<br/>Straight stretch 320 ms<br/>Phase 2: back to heading (per case)"] --> E2{"No phase 2 and the island<br/>at &lt; 30 cm?<br/>(M3 after red, M4 after green)"}
+    E2 -- Yes --> E3["alejarse_de_isla()<br/>full turn away from it,<br/>without stopping"]
+    E2 -- No --> F1
+    E3 --> F1
+
+    F1{"fase_final_si_toca()"}
+    F1 -- "Fewer than 12 lines" --> B
+    F1 -- "12 lines: FINAL PHASE<br/>(full turn at the corner, aligned 400 ms,<br/>only dodge 0a in M3; 0a and 0b in M4,<br/>outer wall band if there is no pillar,<br/>front at +8° / −8°)" --> B
+    F1 -- "Already stopped" --> FIN
+
+    FIN(["Stopped in the start zone<br/>→ ajustar_distancia_parada()<br/>→ aparcar() (diagram 4)"])
+
+    L["_comprobar_lineas()<br/>(in ALL loops):<br/>colour sensor → lane change<br/>and signed lap count"] -.-> N
+    L -.-> P
+    L -.-> E

@@ -1,0 +1,20 @@
+flowchart TD
+    S([Stopped in lane 0<br/>after ajustar_distancia_parada]) --> G{"Less than 2:48 since the button,<br/>in lane 0 and with compass?"}
+    G -- No --> Q([We do not park:<br/>we stay in the start zone])
+    G -- Yes --> F0["We turn off the spotlight"]
+    F0 --> T1["1. Full forward turn<br/>M3: to the LEFT · M4: to the RIGHT<br/>up to the lane 3 heading<br/>(we cut 3° early)<br/>→ facing the outer wall"]
+    T1 --> C1{"Front &lt; 45 cm?"}
+    C1 -- Yes --> R1["Straight back to 45 cm"]
+    R1 --> C2
+    C1 -- No --> C2{"Front between<br/>40 and 90 cm?"}
+    C2 -- No --> Q
+    C2 -- Yes --> AP["2. _aproximar_aparcamiento()<br/>slowly, following the edge of the<br/>RIGHT magenta wall (2 cm clearance);<br/>no wall in sight: compass heading<br/>We stop with the front at 11 cm"]
+    AP -- "wall lost 500 ms (at &gt; 30 cm)<br/>or front does not drop in 1 s" --> Q
+    AP --> L1["3. Sides (median of 5)"]
+    L1 --> C3{"Right 1–5 cm<br/>and left 15–32 cm?"}
+    C3 -- Yes --> GF
+    C3 -- "No (1st attempt)" --> R2["Straight back to 50 cm<br/>and we correct the clearance"]
+    R2 --> AP
+    C3 -- "No (2nd attempt)" --> Q2([We stay there, without turning<br/>so as not to touch the magenta walls])
+    GF["4. Perpendicular heading measured here<br/>Final full forward turn to the LEFT<br/>(in both missions) up to that heading − 90°<br/>(we cut at −1°)"]
+    GF --> FIN([PARKED: final measurements in the log])
