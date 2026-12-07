@@ -3269,7 +3269,7 @@ These are all programs we used to calibrate sensors and conduct functional tests
  
 This is our (almost) final program (we are still working on it), that will be shown up on the WRO international final:
 
-* [PUERTORICO_V6](src/Current_programs/Program_versions2/PUERTORICO_V6)
+* [PUERTORICO_V8](src/Current_programs/Program_versions2/PUERTORICO_V8)
 
 </details>
 
