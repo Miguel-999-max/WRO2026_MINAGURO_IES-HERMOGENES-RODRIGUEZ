@@ -3316,6 +3316,8 @@ Here is a FSM that will show you the logic our program follows:
 * [PUERTORICO_V3](src/Current_programs/Program_versions2/PUERTORICO_V3)
 * [PUERTORICO_V4](src/Current_programs/Program_versions2/PUERTORICO_V4)
 * [PUERTORICO_V5](src/Current_programs/Program_versions2/PUERTORICO_V5)
+* [PUERTORICO_V6](src/Current_programs/Program_versions2/PUERTORICO_V6)
+* [PUERTORICO_V7](src/Current_programs/Program_versions2/PUERTORICO_V7)
   
 </details>
 
